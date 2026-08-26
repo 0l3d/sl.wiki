@@ -1,3 +1,6 @@
+# Name 
+SL = Simple Language/Scripting Language/Simple scripting Language.
+Whatever you call.
 # Variable's
 SL uses dynamic variables.
 For example:
