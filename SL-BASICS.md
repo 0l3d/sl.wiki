@@ -102,6 +102,11 @@ def func -> number1 = 10, number2 = 20 then # ...
 # Expressions
 SL supports all mathematical expressions and solves them at the speed of light.
 
+# Multiple File
+```
+import file_name # without STRING LITERAL!!
+```
+
 # Extras
 
 Coming soon...
