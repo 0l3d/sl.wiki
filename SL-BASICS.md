@@ -1,6 +1,6 @@
 # Name 
-SL = Simple Language/Scripting Language/Simple scripting Language.
-Whatever you call.
+SL = Simple Language/Scripting Language/Simple scripting Language.  
+Call it whatever you want.
 # Variables
 SL uses dynamic variables.
 For example:
@@ -22,7 +22,7 @@ var number = 10, number2 = 40
 ```
 
 # Assignments
-I dont support hidden assignments in SL, code should be clear enough on its own, and you should explicitly state what you re doing, which is why assignments aren t included in expressions.
+I dont support hidden assignments in SL, code should be clear enough on its own, and you should explicitly state what you re doing, which is why assignments aren t included in expressions.  
 For example:
 ```
 # Correct way
@@ -44,7 +44,7 @@ function($number = 32, "Hello", false)
 ```
 
 # Conditions 
-In SL the only supported condition is the if block, instead of using else or else if, you write a condition for each invalid case, which makes the code easier to understand.
+In SL the only supported condition is the `if` block, instead of using `else` or `else if`, you write a condition for each invalid case, which makes the code easier to understand.  
 For example:
 ```
 # Condition expressions:
@@ -74,7 +74,7 @@ end
 ```
 
 # Loops 
-SL only supports 'while' loop. Same usage with if.  
+SL only supports 'while' loop. It works similarly to `if`.  
 For Example:
 ```
 var i = 0
@@ -87,10 +87,10 @@ end
 while $i < 10 { #...
 ```
 ## TIP
-Don`t forget that while loops are very costly in SL, so performance will decrease with heavy use of while loops as long as you make an effort to optimize their usage as much as possible, SL will continue to run at lightning speed. (SL doesn't use bytecode, so while loops can be used at a minimal level more than or at the same level as in languages like Ruby or Python.)
+Dont forget that while loops are very costly in SL, so heavy use of them can significantly reduce performance. Make sure to optimize your while loops as much as possible. Since SL doesnt use bytecode, while loops can be slower than in languages like Python, Lua, or Ruby, but with reasonable usage and proper optimization, their performance can sometimes be comparable.
 
 # Functions
-SL uses a simple function syntax.
+SL uses a simple function syntax.  
 For example:
 ```
 # Function without arguments
@@ -116,13 +116,88 @@ def func -> number1 = 10, number2 = 20 then # ...
 ```
 
 # Expressions
-SL supports all mathematical expressions and solves them at the speed of light.
+SL supports all mathematical expressions and solves them at the speed of light.  
 
-# Multiple File
+# Multiple Files
 ```
-import file_name # without STRING LITERAL!!
+import file_name # without STRING LITERAL!! 
 ```
 
 # Extras
+Here I'll provide information about the SL API so you can implement your own.  
+## Memory Allocation
+In SL if you want to automatically allocate memory and continue on your way without having to deal with it yourself you first need to init a process.
+```c
+// MAIN:
+struct SL_Code  sl_code = sl_init_sl_process();
+```
+In the later steps I'll continue with the examples using the variable we allocated (sl_code).  
+  
+## Linking a Function
+Linking functions in SL is very simple as shown below.  
+```c
+// YOUR FUNCTION
+struct SL_Variable myfunc(struct SL_Code *code, struct SL_L_Function func) {
+     // GETTING FUNCTION ARGUMENTS
+     struct SL_Variable first_arg = sl_get_argument(*code, func, 0);
+     // sl_get_argument(code from myfunc's arguments, func from myfunc's arguments, which argument? 0 is first, 1 is second, ...)
+}
 
-Coming soon...
+// MAIN:
+sl_add_func(&sl_code, "myfunc", myfunc);
+```
+### Getting Function info
+If you want to get information about a function in SL you can use this function and store the function information in a variable of type `SL_Function`.  
+```c
+// MAIN:
+struct SL_Function getfu = sl_get_func(sl_code, "print");
+printf("Linked function? : %d\n", getfu.linked_function);
+```
+
+## Adding a Variable
+Since adding a variable requires operations such as manually allocating memory, use the `sl_dostr_sl_process` function instead of the `sl_add_var function` (which hasn't even been tested).
+```c
+// MAIN:
+sl_dostr_sl_process(&sl_code, "var a = 10");
+
+// FOR STRINGS
+sl_dostr_sl_process(&sl_code, "var a = \"Hello, World\"");
+```
+
+### Getting Variable
+If you want to get information about a variable in SL, you can use this function and store the result in a variable of type `SL_Variable`.
+```c
+// MAIN:
+struct SL_Variable getva = sl_get_var(sl_code, "enable_notify");
+printf("Value of [%s]: %d\n", getva.name, getva.valb);
+```
+
+## Running a single String
+As mentioned earlier you can use the `sl_dostr_sl_process` function to run strings that don't contain `\n` and aren't considered files.  
+```c
+// MAIN:
+sl_dostr_sl_process(&sl_code, "print($a, \"\n\")");
+```
+
+## Opening a Process
+You can automatically run files by opening an SL process. 
+```c
+// MAIN:
+if (sl_open_sl_process(&sl_code, "file.sl") != 0) {
+    exit(-1);
+}
+// sl_open_sl_process(SL_Code as pointer, filename)
+```
+
+## Closing a Opened Process and Initialized Process
+You can automatically close a process that has been opened or initialized.
+```c 
+// MAIN:
+if (sl_close_sl_process(&sl_code) == -1) {
+	fprintf(stderr, "close_sl_process failed.");
+	return -1;
+}
+```
+
+## Thats it!
+Yes that's it! You've finished the entire wiki.
