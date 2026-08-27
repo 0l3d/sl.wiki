@@ -74,7 +74,7 @@ end
 ```
 
 # Loops 
-SL only supports 'while' loop. It works similarly to `if`. (Both continue and break are supported)  
+SL only supports 'while' loop. It works similarly to `if`. (Both `continue` and `break` are supported)  
 For Example:
 ```
 var i = 0
