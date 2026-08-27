@@ -139,7 +139,22 @@ In SL if you want to automatically allocate memory and continue on your way with
 struct SL_Code  sl_code = sl_init_sl_process();
 ```
 In the later steps I'll continue with the examples using the variable we allocated (sl_code).  
-  
+ 
+### Structure info
+```c
+struct SL_Code
+{
+    char **code;
+    int token_count;
+    struct SL_Variable *vars;
+    int total_size_v;
+    int total_vars;
+    struct SL_Function *funcs;
+    int total_size_f;
+    int total_funcs;
+};
+```
+
 ## Linking a Function
 Linking functions in SL is very simple as shown below.  
 ```c
@@ -160,6 +175,26 @@ If you want to get information about a function in SL you can use this function 
 struct SL_Function getfu = sl_get_func(sl_code, "print");
 printf("Linked function? : %d\n", getfu.linked_function);
 ```
+### Structure info
+```c
+struct SL_L_Function {
+    int total_arguments;
+    int *argument_indexes;
+    int starting_index;
+};
+
+struct SL_Function
+{
+    char *name;
+    struct SL_Variable *arguments;
+    int total_arguments;
+    char** code_tokens;
+    int code_len;
+    int vaargs;
+    struct SL_Variable (*funcr)(struct SL_Code*, struct SL_L_Function);
+    int linked_function;
+};
+```
 
 ## Adding a Variable
 Since adding a variable requires operations such as manually allocating memory, use the `sl_dostr_sl_process` function instead of the `sl_add_var function` (which hasn't even been tested).
@@ -177,6 +212,37 @@ If you want to get information about a variable in SL, you can use this function
 // MAIN:
 struct SL_Variable getva = sl_get_var(sl_code, "enable_notify");
 printf("Value of [%s]: %d\n", getva.name, getva.valb);
+```
+
+#### Structure Info
+```c
+enum SL_Types
+{
+    INIT = 0,
+    INTEGER = 1,
+    DOUBLE = 2,
+    CHAR = 3,
+    STRING = 4,
+    BOOLEAN = 5,
+    RETURN = 6,
+    LONG = 7,
+    ERROR = 8,
+};
+
+struct SL_Variable
+{
+    char *name;
+    enum SL_Types type;
+    union
+    {
+        int vali;
+        double valf;
+        int valb;
+        char valc;
+        char *vals;
+        long valh;
+    };
+};
 ```
 
 ## Running a single String
