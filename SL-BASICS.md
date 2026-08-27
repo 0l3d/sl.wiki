@@ -73,6 +73,17 @@ else
 end
 ```
 
+# Loops 
+SL only supports 'while' loop. Same usage with if.  
+For Example:
+```
+var i = 0
+while $i < 10 then 
+   "Hello!"
+   $i = $i + 1
+end
+```
+
 # Functions
 SL uses a simple function syntax.
 For example:
