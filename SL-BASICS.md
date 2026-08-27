@@ -82,7 +82,12 @@ while $i < 10 then
    "Hello!"
    $i = $i + 1
 end
+
+# Wrong way 
+while $i < 10 { #...
 ```
+## TIP
+Don`t forget that while loops are very costly in SL, so performance will decrease with heavy use of while loops as long as you make an effort to optimize their usage as much as possible, SL will continue to run at lightning speed. (SL doesn't use bytecode, so while loops can be used at a minimal level more than or at the same level as in languages like Ruby or Python.)
 
 # Functions
 SL uses a simple function syntax.
