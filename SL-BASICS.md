@@ -105,9 +105,16 @@ def func -> number1, number2, string then
     return $number1 + $number2 
 end
 
-# Function usage 
-function(10 + 10, 10 / 2)
-function($number1 + 100 / (40 + 24), 10, "Hello, World") 
+func(10 + 10, 10 / 2)
+func($number1 + 100 / (40 + 24), 10, "Hello, World") 
+
+# Function with VA ARGS
+def func -> number1, number2, ... then 
+    # then arguments named like: <function_name>_VA_ARGUMENT_<index>
+    return $number1 + $number2 + $func_VA_ARGUMENT_0 # which is first one
+end
+
+func(10, 10, 10)
 
 # Wrong way 
 def func() then #...
