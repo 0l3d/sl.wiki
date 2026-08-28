@@ -224,7 +224,14 @@ sl_dostr_sl_process(&sl_code, "var a = 10");
 sl_dostr_sl_process(&sl_code, "var a = \"Hello, World\"");
 ```
 
-### Getting Variable
+### Copying a Variable
+If you want to copy information about a variable in SL, you can use this function and store the result in a variable of type `SL_Variable`.
+```c
+// MAIN:
+struct SL_Variable copied = sl_copy_variable(var);
+```
+
+### Getting a Variable
 If you want to get information about a variable in SL, you can use this function and store the result in a variable of type `SL_Variable`.
 ```c
 // MAIN:
