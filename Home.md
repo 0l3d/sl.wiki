@@ -12,7 +12,7 @@ var string = "Hello, World" # string
 var char = 'A' # char 
 var double = 10.1 # floating point
 var bool = true # booleans
-var long = 0xBFFF # or binary or octal whatever
+var long = 0xBFFF # or binary or octal, also used as pointer, but base language doesnt support pointers as well.
 var number2 = 10 var number3 = 20 # number2 is 10 and number3 is 20
 
 # Wrong way 
@@ -232,6 +232,9 @@ struct SL_Variable getva = sl_get_var(sl_code, "enable_notify");
 printf("Value of [%s]: %d\n", getva.name, getva.valb);
 ```
 
+#### Pointer Type 
+Although pointer types aren't used in the base language, they are compatible with `valh` when used in functions linked from C.
+
 #### Structure Info
 ```c
 enum SL_Types
@@ -245,6 +248,7 @@ enum SL_Types
     RETURN = 6,
     LONG = 7,
     ERROR = 8,
+    POINTER = 9,
 };
 
 struct SL_Variable
