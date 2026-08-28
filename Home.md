@@ -45,7 +45,7 @@ function($number = 32, "Hello", false)
 ```
 
 # Conditions 
-In SL the only supported condition is the `if` block, instead of using `else` or `else if`, you write a condition for each invalid case, which makes the code easier to understand.  
+In SL the only supported condition is the `if` block. (only else supported.) 
 For example:
 ```
 # Condition expressions:
@@ -60,9 +60,26 @@ if (10 + 10) equ (20 + 10) - 10 then
 <CODE>
 end
 
+# Correct way to use if with else
+if (10 + 10) equ (20 + 10) - 10 then 
+<CODE>
+else
+<CODE>
+end
+
 if $number1 equ 20 then # ...
 if function(10, 10) equ 20 then # ...
 if 20 > function(10, 10) then # ...
+
+# Correct way to use if with else acting like else if 
+if (10 + 10) equ (20 + 10) - 10 then 
+<CODE>
+else
+   if (10 + 10) equ 20 then 
+      <CODE>
+   end
+<CODE>
+end
 
 # Wrong way 
 if (10 + 10) equ (20 + 10) - 10 then 
