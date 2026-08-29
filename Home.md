@@ -50,6 +50,7 @@ For example:
 ```
 # Condition expressions:
 # equ = equal 
+# neq = not equal
 # eqg = equal or greater 
 # eql = equal or lesser 
 # > = greater 
