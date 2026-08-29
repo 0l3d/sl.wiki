@@ -45,7 +45,7 @@ function($number = 32, "Hello", false)
 ```
 
 # Conditions 
-In SL the only supported condition is the `if` block. (only else supported.) 
+In SL the only supported condition is the `if` block.
 For example:
 ```
 # Condition expressions:
@@ -72,13 +72,12 @@ if $number1 equ 20 then # ...
 if function(10, 10) equ 20 then # ...
 if 20 > function(10, 10) then # ...
 
-# Correct way to use if with else acting like else if 
+# Correct way to use if with elif
 if (10 + 10) equ (20 + 10) - 10 then 
 <CODE>
+elif (10 + 10) equ (20 - 10) + 10 then 
+<CODE>
 else
-   if (10 + 10) equ 20 then 
-      <CODE>
-   end
 <CODE>
 end
 
@@ -151,6 +150,26 @@ import file_name # without STRING LITERAL!!
 
 # Extras
 Here I'll provide information about the SL API so you can implement your own.  
+
+## Standart Library
+
+The project does not bundle `stdlib.h` together with the standard `sl.c` and `sl.h` single-header libraries included in the project directory.   
+If you want access to the `standard library` when using the scripting language, you will need to include your own implementation of stdlib.h in your project.  
+The required steps are described below:  
+```c
+// INCLUDE IT
+#include "stdlib.h" // or your path
+
+// Initialize it to load the standard library.
+// This must be done after init_sl_process() and before calling
+// open_sl_process() or sl_dostr_sl_process(), since the functions
+// need to be loaded before the runtime starts.
+init_sl_stdlib(&sl_code, argc, argv);
+
+// When you are finished, shut it down to clean up the standard
+// library and the memory allocations associated with it.
+close_sl_stdlib();
+```
 ## Memory Allocation
 In SL if you want to automatically allocate memory and continue on your way without having to deal with it yourself you first need to init a process.
 ```c
