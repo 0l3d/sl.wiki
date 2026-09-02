@@ -97,8 +97,7 @@ For Example:
 ```
 var i = 0
 while $i < 10 then 
-   "Hello!"
-   $i = $i + 1
+   <CODE>
 end
 
 # Wrong way 
