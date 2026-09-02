@@ -353,7 +353,7 @@ free(raw_string);
 char *assigned_val = sl_get_assignment_var();
 
 // sl uses a scope system to track the scope depth of variables and functions, so you can get the current scope through the c api.
-int scope_level = sl_get_scope(<CODE POINTER> (for example: sl_code));
+int scope_level = sl_get_scope(<CODE POINTER> (for example: &sl_code));
 // note: scope 1 is the main code, scope 2 can be a function, scope 3 can be a scope inside that function, and so on. leaving a scope decreases the
 // lifetime by 1, and it gets removed when it reaches 0. use -1 to make it persist across all scopes.
 
