@@ -222,7 +222,7 @@ struct SL_Code
 Linking functions in SL is very simple as shown below.  
 ```c
 // YOUR FUNCTION
-struct SL_Variable myfunc(struct SL_Code *globale_scope, struct SL_Code *code, struct SL_L_Function func) {
+struct SL_Variable myfunc(struct SL_Code *code, struct SL_L_Function func) {
      // GETTING FUNCTION ARGUMENTS
      struct SL_Variable first_arg = sl_get_argument(*code, func, 0);
      // sl_get_argument(code from myfunc's arguments, func from myfunc's arguments, which argument? 0 is first, 1 is second, ...)
