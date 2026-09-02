@@ -214,6 +214,7 @@ struct SL_Code
     struct SL_Function *funcs;
     int total_size_f;
     int total_funcs;
+    int scope_depth;
 };
 ```
 
@@ -230,12 +231,22 @@ struct SL_Variable myfunc(struct SL_Code *globale_scope, struct SL_Code *code, s
 // MAIN:
 sl_add_func(&sl_code, "myfunc", myfunc);
 ```
+## Adding a Raw Function
+Raw functions are the standard way to add functions to SL. `sl_add_raw_function` gives you full control, but requires manual memory management, so use it carefully. Check `sl.h` for usage.  
+  
 ### Getting Function info
 If you want to get information about a function in SL you can use this function and store the function information in a variable of type `SL_Function`.  
 ```c
 // MAIN:
 struct SL_Function *getfu = sl_get_func(&sl_code, "print");
 printf("Linked function? : %d\n", getfu->linked_function);
+```
+
+### Copying a Function
+If you want to copy information about a function in SL, you can use this function and store the result in a variable of type `SL_Function`.
+```c
+// MAIN:
+struct SL_Function copied = sl_copy_function(func);
 ```
 ### Structure info
 ```c
@@ -248,13 +259,16 @@ struct SL_L_Function {
 struct SL_Function
 {
     char *name;
+    unsigned long hash;
     struct SL_Variable *arguments;
     int total_arguments;
     char** code_tokens;
+    enum TokenTypes *types;
     int code_len;
     int vaargs;
-    struct SL_Variable (*funcr)(struct SL_Code *, struct SL_Code*, struct SL_L_Function);
+    struct SL_Variable (*funcr)(struct SL_Code*, struct SL_L_Function);
     int linked_function;
+    int scope_lifetime;
 };
 ```
 
@@ -305,7 +319,9 @@ enum SL_Types
 struct SL_Variable
 {
     char *name;
+    unsigned long hash;
     enum SL_Types type;
+    int scope_lifetime;
     union
     {
         int vali;
@@ -323,6 +339,26 @@ As mentioned earlier you can use the `sl_dostr_sl_process` function to run strin
 ```c
 // MAIN:
 sl_dostr_sl_process(&sl_code, "print($a, \"\n\")");
+```
+
+## Simple Helpers
+To keep things short and easy to understand, I'll go over some basic helper functions here without getting into lengthy explanations.  
+```c
+// sl strings may be quoted, so use sl_string_getter to safely get the raw string without quotes.
+char *raw_string = sl_string_getter(<VARIABLE OR QUOTED STRING> (For example: first_arg.vals));
+// then free it when you finish your job
+free(raw_string);
+
+// you can use the c api to get the name of a variable that is being created or assigned a value at runtime.
+char *assigned_val = sl_get_assignment_var();
+
+// sl uses a scope system to track the scope depth of variables and functions, so you can get the current scope through the c api.
+int scope_level = sl_get_scope(<CODE POINTER> (for example: sl_code));
+// note: scope 1 is the main code, scope 2 can be a function, scope 3 can be a scope inside that function, and so on. leaving a scope decreases the
+// lifetime by 1, and it gets removed when it reaches 0. use -1 to make it persist across all scopes.
+
+// variables and functions use simple hashes for faster lookup, then compare names for exact matches. use the hash string function.
+unsigned long hash = sl_hash_string(<STRING> (for example: variable name/function name));
 ```
 
 ## Opening a Process
