@@ -221,7 +221,7 @@ struct SL_Code
 Linking functions in SL is very simple as shown below.  
 ```c
 // YOUR FUNCTION
-struct SL_Variable myfunc(struct SL_Code *code, struct SL_L_Function func) {
+struct SL_Variable myfunc(struct SL_Code *globale_scope, struct SL_Code *code, struct SL_L_Function func) {
      // GETTING FUNCTION ARGUMENTS
      struct SL_Variable first_arg = sl_get_argument(*code, func, 0);
      // sl_get_argument(code from myfunc's arguments, func from myfunc's arguments, which argument? 0 is first, 1 is second, ...)
@@ -234,8 +234,8 @@ sl_add_func(&sl_code, "myfunc", myfunc);
 If you want to get information about a function in SL you can use this function and store the function information in a variable of type `SL_Function`.  
 ```c
 // MAIN:
-struct SL_Function getfu = sl_get_func(sl_code, "print");
-printf("Linked function? : %d\n", getfu.linked_function);
+struct SL_Function *getfu = sl_get_func(&sl_code, "print");
+printf("Linked function? : %d\n", getfu->linked_function);
 ```
 ### Structure info
 ```c
@@ -253,7 +253,7 @@ struct SL_Function
     char** code_tokens;
     int code_len;
     int vaargs;
-    struct SL_Variable (*funcr)(struct SL_Code*, struct SL_L_Function);
+    struct SL_Variable (*funcr)(struct SL_Code *, struct SL_Code*, struct SL_L_Function);
     int linked_function;
 };
 ```
@@ -279,8 +279,8 @@ struct SL_Variable copied = sl_copy_variable(var);
 If you want to get information about a variable in SL, you can use this function and store the result in a variable of type `SL_Variable`.
 ```c
 // MAIN:
-struct SL_Variable getva = sl_get_var(sl_code, "enable_notify");
-printf("Value of [%s]: %d\n", getva.name, getva.valb);
+struct SL_Variable *getva = sl_get_var(&sl_code, "enable_notify");
+printf("Value of [%s]: %d\n", getva->name, getva->valb);
 ```
 
 #### Pointer Type 
@@ -356,6 +356,8 @@ io.print("Hello world", "\n", 10, "\n", true, "\n", false, "\n", 10.1, "\n", 'A'
 $enable_notify = false # setting false again
 io.print("10 + 200 = ", add(10, 200), "\n")
 ```
-
+  
+For more complex examples, check the examples in the project tree.  
+  
 ## Thats it!
 Yes that's it! You've finished the entire wiki.
