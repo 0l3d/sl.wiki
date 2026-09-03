@@ -23,7 +23,7 @@ var number = 10, number2 = 40
 ```
 
 # Assignments
-I dont support hidden assignments in SL, code should be clear enough on its own, and you should explicitly state what you re doing, which is why assignments aren t included in expressions.  
+I dont support hidden assignments in SL, code should be clear enough on its own, and you should explicitly state what you re doing, which is why assignments aren't included in expressions.  
 For example:
 ```
 # Correct way
