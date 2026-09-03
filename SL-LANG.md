@@ -1,4 +1,4 @@
-# SL Language (SLL)
+# SL Language (SimpLe Language)
 
 SL Language is independent implementation of SL.  
 
