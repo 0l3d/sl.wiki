@@ -266,7 +266,7 @@ struct SL_Function
     enum TokenTypes *types;
     int code_len;
     int vaargs;
-    struct SL_Variable (*funcr)(struct SL_Code*, struct SL_L_Function);
+    struct SL_Variable (*funcr)(struct SL_Code*, struct SL_L_Function, struct SL_Function);
     int linked_function;
     int scope_lifetime;
 };
