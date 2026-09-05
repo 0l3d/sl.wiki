@@ -248,6 +248,12 @@ If you want to copy information about a function in SL, you can use this functio
 // MAIN:
 struct SL_Function copied = sl_copy_function(func);
 ```
+### Freeing a Function
+If you want to free the memory used by a function in SL, you can use this function to free it.
+```c
+// MAIN:
+sl_free_function(POINTER FUNCTION);
+```
 ### Structure info
 ```c
 struct SL_L_Function {
@@ -287,6 +293,12 @@ If you want to copy information about a variable in SL, you can use this functio
 ```c
 // MAIN:
 struct SL_Variable copied = sl_copy_variable(var);
+```
+### Freeing a Variable
+If you want to free the memory used by a variable in SL, you can use this function to free it.
+```c
+// MAIN:
+sl_free_variable(POINTER VARIABLE);
 ```
 
 ### Getting a Variable
