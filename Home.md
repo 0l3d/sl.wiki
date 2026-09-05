@@ -251,8 +251,7 @@ struct SL_Function copied = sl_copy_function(func);
 ### Freeing a Function
 If you want to free the memory used by a function in SL, you can use this function to free it.
 ```c
-// MAIN:
-sl_free_function(POINTER FUNCTION);
+sl_free_function(func <pointer>);
 ```
 ### Structure info
 ```c
@@ -297,8 +296,7 @@ struct SL_Variable copied = sl_copy_variable(var);
 ### Freeing a Variable
 If you want to free the memory used by a variable in SL, you can use this function to free it.
 ```c
-// MAIN:
-sl_free_variable(POINTER VARIABLE);
+sl_free_variable(var <pointer>);
 ```
 
 ### Getting a Variable
