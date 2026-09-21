@@ -359,6 +359,14 @@ char *raw_string = sl_string_getter(<VARIABLE OR QUOTED STRING> (For example: fi
 // then free it when you finish your job
 free(raw_string);
 
+// sl_string_getter converts an SL string into a C friendly format by removing
+// its quotes. To convert it back to SL format, use sl_quote_string. It adds
+// quotes and escapes special characters so SL can handle the string correctly.
+char *str = sl_quote_string(<VARIABLE OR QUOTED STRING> (For example: raw_str));
+// Free the returned string when you are done with it, unless you return it.
+// Examples can be found in the string section of stdlib.h.
+free(str);
+
 // you can use the c api to get the name of a variable that is being created or assigned a value at runtime.
 char *assigned_val = sl_get_assignment_var();
 
