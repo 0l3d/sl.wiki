@@ -312,8 +312,8 @@ struct SL_Variable *getva = sl_get_var(&sl_code, "enable_notify");
 printf("Value of [%s]: %d\n", getva->name, getva->valb);
 ```
 
-#### Pointer Type 
-Although pointer types aren't used in the base language, they are compatible with `valh` when used in functions linked from C.
+#### Pointer and Bytes Type 
+Although pointer and bytes types aren't used in the base language, they are compatible with `valh` (pointer) and 'vals' (bytes) when used in functions linked from C.
 
 #### Structure Info
 ```c
@@ -329,6 +329,7 @@ enum SL_Types
     LONG = 7,
     ERROR = 8,
     POINTER = 9,
+    BYTES = 10,
 };
 
 struct SL_Variable
@@ -338,6 +339,7 @@ struct SL_Variable
     int cache_index;
     enum SL_Types type;
     int scope_lifetime;
+    size_t length;
     union {
         int vali;
         double valf;
@@ -346,7 +348,7 @@ struct SL_Variable
         char *vals;
         intptr_t valh;
     };
-};
+}
 ```
 
 ## Running a single String
@@ -363,6 +365,10 @@ To keep things short and easy to understand, I'll go over some basic helper func
 char *raw_string = sl_string_getter(<VARIABLE OR QUOTED STRING> (For example: first_arg.vals));
 // then free it when you finish your job
 free(raw_string);
+
+// copy bytes 
+// char *sl_bytes_copy(const char *bytes, size_t length);
+// then free it when you done.
 
 // sl_string_getter converts an SL string into a C friendly format by removing
 // its quotes. To convert it back to SL format, use sl_quote_string. It adds
