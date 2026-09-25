@@ -177,6 +177,39 @@ struct SL_Code  sl_code = sl_init_sl_process();
 ```
 In the later steps I'll continue with the examples using the variable we allocated (sl_code).  
  
+
+### Safe Memory Allocation 
+  
+Safe Memory Allocation functions check for errors while allocating memory and if they cannot allocate it, they return an operating system dependent error message and terminate the program. (This does not mean you dont need to call free later. Safe functions are __not__ garbage collectors)  
+  
+Their usage is no different from the original versions, but an ``s`` is added to the beginning.(the ``s`` stands for ``safe``)  
+```c
+/* Safe Memory Allocation Functions */
+void *smalloc(size_t size);
+void *scalloc(size_t how_much, size_t size);
+void *srealloc(void *pptr, size_t size);
+/* Safe Memory Allocation Functions */
+```
+  
+## Raw Lexer
+Although you will most likely not need to use it, in some cases you may need to tokenize something yourself (for example, when writing HTML inside a multi-line string or using your own custom macro like expressions inside a multi-line string). In such cases, you can use SLs built-in tokenizer.  
+```c
+// Function definition
+int sl_raw_lexer(char *bufin, char ***bufout, size_t max_count, char *special_tokens, int start_size);
+
+// Special Tokens
+#define SPECIAL_TOKENS "()+-/*%^&|=<>,"
+
+// Usage Examples
+char **code_array = smalloc(1024 * sizeof(char *));
+int count = sl_raw_lexer( // It returns the number of tokens generated. (total tokens)
+code_string,  // Your Code string
+&code_array, // Output array
+strlen(code_string), // Len of your code string
+SPECIAL_TOKENS, // Special tokens
+1024 // memory allocated at the beginning
+);
+```  
 ### Structure info
 ```c
 enum TokenTypes
@@ -274,6 +307,7 @@ struct SL_Function
     char **code_tokens;
     enum TokenTypes *types;
     struct SL_Variable *fixed_values;
+    size_t info;
     int code_len;
     int vaargs;
     struct SL_Variable (*funcr)(struct SL_Code *, struct SL_L_Function, struct SL_Function);
@@ -340,6 +374,7 @@ struct SL_Variable
     enum SL_Types type;
     int scope_lifetime;
     size_t length;
+    size_t info;
     union {
         int vali;
         double valf;
@@ -348,7 +383,7 @@ struct SL_Variable
         char *vals;
         intptr_t valh;
     };
-}
+};
 ```
 
 ## Running a single String
