@@ -347,7 +347,7 @@ printf("Value of [%s]: %d\n", getva->name, getva->valb);
 ```
 
 #### Pointer and Bytes Type 
-Although pointer and bytes types aren't used in the base language, they are compatible with `valh` (pointer) and 'vals' (bytes) when used in functions linked from C.
+Although pointer and bytes types aren't used in the base language, they are compatible with `valp` (pointer) and `vals` (bytes) when used in functions linked from C.
 
 #### Structure Info
 ```c
@@ -382,6 +382,7 @@ struct SL_Variable
         char valc;
         char *vals;
         intptr_t valh;
+        void* valp;
     };
 };
 ```
