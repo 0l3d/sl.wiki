@@ -307,7 +307,7 @@ struct SL_Function
     char **code_tokens;
     enum TokenTypes *types;
     struct SL_Variable *fixed_values;
-    size_t info;
+    int info;
     int code_len;
     int vaargs;
     struct SL_Variable (*funcr)(struct SL_Code *, struct SL_L_Function, struct SL_Function);
@@ -374,7 +374,7 @@ struct SL_Variable
     enum SL_Types type;
     int scope_lifetime;
     size_t length;
-    size_t info;
+    int info;
     union {
         int vali;
         double valf;
