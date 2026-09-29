@@ -251,6 +251,20 @@ struct SL_Code
     int total_funcs;
     int scope_depth;
     int types_set;
+    char* special_tokens;
+    char **custom_keyword;
+    char **custom_expr;
+    char **custom_splitter;
+    int custom_keyword_count;
+    int custom_expr_count;
+    int custom_expr_capacity;
+    int custom_splitter_count;
+    int custom_splitter_capacity;
+    int custom_keyword_capacity;
+    void (**custom_keywordr)(struct SL_Code *, int *current_token);
+    int (**custom_splitterr)(struct SL_Code *, int *current_token);
+    struct SL_Variable (**custom_exprr)(struct SL_Code *, int *current_token);
+    int starting_token;
 };
 ```
 
