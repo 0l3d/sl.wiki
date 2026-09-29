@@ -604,7 +604,7 @@ sl_add_custom_keyword(&sl_code, "for", for_keyword);
 
 ## Dynamic Management & Runtime Control
 
-You can do these setups via the `use` function in `stdlib.h`, or even design `use` as its own custom keyword, itll work either way.
+You can do these setups via the `use` function in `stdlib.h`, or even design `use` as its own custom keyword, it'll work either way.
 
 All of these extensions can be dynamically registered or removed at runtime. To remove them, use the corresponding `sl_remove_*` functions. Note that removals happen by **index**, not by name, so keeping track of your registered keywords/expressions is up to you.
 
