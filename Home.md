@@ -459,6 +459,151 @@ io.print("10 + 200 = ", add(10, 200), "\n")
 ```
   
 For more complex examples, check the examples in the project tree.  
+
+# Hackability
+
+SL lets you tweak and modify things heavily without changing the core language. You can add mathematical expressions, introduce new keywords, or build custom forms using existing structures.
+
+## Adding a New Expression
+
+(Example taken from `sl_lang.c`)
+
+Every custom expression requires 2 functions:
+
+1. **Splitter function:** Tells the parser how far your expression spans from start to end. For example:
+
+```c
+int then_end_splitter(struct SL_Code *code, int *current_token) {
+
+  int tokens = sl_find_end(code->code, code->types, *current_token,
+                           code->token_count, 0) +
+               1;
+  return tokens;
+}
+
+```
+
+Here, we start at `then` and go all the way to `end`. In case you're wondering why it starts at `then`:
+
+```c
+sl_add_custom_splitter(&sl_code, "then", then_end_splitter);
+
+```
+
+We basically told it: when you hit `then`, stop, run this splitter function, and resume parsing from the index returned by the function.
+
+2. **Expression evaluator function:** Since we're adding a mathematical expression, we need to evaluate it. We define an expression function like this:
+
+```c
+struct SL_Variable then_end_expression(struct SL_Code *code,
+                                       int *current_token) {
+
+  struct SL_Variable return_val = {0};
+  int old_tokens = code->token_count;
+  int tokens = sl_find_end(code->code, code->types, *current_token,
+                           code->token_count, 0);
+  (*current_token)++;
+  struct SL_Code code_def = *code;
+  code_def.starting_token = *current_token;
+  code_def.token_count = tokens;
+  int start_var_index = code->total_vars;
+  int start_func_index = code->total_funcs;
+  return_val = sl_init_sl_parser(&code_def);
+  code->vars = code_def.vars;
+  code->total_size_v = code_def.total_size_v;
+  code->total_vars = code_def.total_vars;
+  code->funcs = code_def.funcs;
+  code->total_size_f = code_def.total_size_f;
+  code->total_funcs = code_def.total_funcs;
+  code_def.fixed_values = code->fixed_values;
+  code->token_count = old_tokens;
+  sl_clean_local_scope(code, start_var_index, start_func_index);
+  return return_val;
+}
+
+```
+
+Then we register the expression function like this:
+
+```c
+sl_add_custom_expr(&sl_code, "then", then_end_expression);
+
+```
+
+### What did we just do?
+
+We set up internal scopes for `then` and `end`. In base SL, scopes normally only exist inside functions. `if` and `while` actually use their own separate `then`-`end` parsers, they don't share the same internal structure. That's why we can register `then` and `end` as a custom standalone mechanism.
+
+If you run the code below and it behaves consistently without throwing errors, you're on the right track:
+
+```lua
+use("io", "types")
+
+io.print(
+then
+    return 10
+end
++
+10
++
+then
+    return 10
+end
++
+then
+    return 10 + 10
+end
+)
+
+# result is: 50
+
+```
+
+*(Note: I wrote this with newlines just for readability. Formatting it all on a single line won't break anything.)*
+
+---
+
+## Adding a Keyword
+
+Now let's add a keyword. To keep things simple, I won't write a full parser from scratch here. Let's define a function for `for`:
+
+Keep in mind: keywords **cannot** be used inside mathematical expressions. If you need something that works within mathematical expressions, don't use keywords. Keywords are meant for standalone structures with their own custom parsing logic (like `if`, `while`, or `def`).
+
+```c
+void for_keyword(struct SL_Code *code, int *current_token) {
+
+  printf("FOR FOUND!");
+}
+
+```
+
+Base SL doesn't have a `for` loop, which is why I chose it for this example. You could technically override base language features with your own parsing algorithm, but I wouldn't really recommend doing that.
+
+Here is how you register the keyword:
+
+```c
+sl_add_custom_keyword(&sl_code, "for", for_keyword);
+
+```
+
+---
+
+## Dynamic Management & Runtime Control
+
+You can do these setups via the `use` function in `stdlib.h`, or even design `use` as its own custom keyword, itll work either way.
+
+All of these extensions can be dynamically registered or removed at runtime. To remove them, use the corresponding `sl_remove_*` functions. Note that removals happen by **index**, not by name, so keeping track of your registered keywords/expressions is up to you.
+
+Example usage:
+
+```c
+sl_remove_custom_expr(&sl_code, 0);
+sl_remove_custom_splitter(&sl_code, 0);
+sl_remove_custom_keyword(&sl_code, 0);
+
+```
+
+If you want to dive deeper into hackability or create a custom dialect on top of SL (without writing a parser from scratch), take a look at `stdlib.h`, `sl.c`, and `sl_lang.c`, or check `sl.h` for available functions and API usage.
   
 ## Thats it!
 Yes that's it! You've finished the entire wiki.
