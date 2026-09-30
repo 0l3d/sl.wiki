@@ -487,24 +487,42 @@ Every custom expression requires 2 functions:
 1. **Splitter function:** Tells the parser how far your expression spans from start to end. For example:
 
 ```c
+int find_end_brace(char **tokens, int start, int max_tokens) {
+  int depth = 0;
+
+  for (int i = start; i < max_tokens; i++) {
+    if (tokens[i] == NULL)
+      continue;
+
+    if (tokens[i][0] == '{') {
+      depth++;
+    } else if (tokens[i][0] == '}') {
+      if (depth == 0)
+        return i;
+
+      depth--;
+    }
+  }
+
+  return -1;
+}
 int then_end_splitter(struct SL_Code *code, int *current_token) {
 
-  int tokens = sl_find_end(code->code, code->types, *current_token,
-                           code->token_count, 0) +
-               1;
+  int tokens =
+      find_end_brace(code->code, (*current_token) + 1, code->token_count);
   return tokens;
 }
 
 ```
 
-Here, we start at `then` and go all the way to `end`. In case you're wondering why it starts at `then`:
+Here, we start at `{` and go all the way to `}`. In case you're wondering why it starts at `{`:
 
 ```c
-sl_add_custom_splitter(&sl_code, "then", then_end_splitter);
+sl_add_custom_splitter(&sl_code, "{", then_end_splitter);
 
 ```
 
-We basically told it: when you hit `then`, stop, run this splitter function, and resume parsing from the index returned by the function.
+We basically told it: when you hit `{`, stop, run this splitter function, and resume parsing from the index returned by the function.
 
 2. **Expression evaluator function:** Since we're adding a mathematical expression, we need to evaluate it. We define an expression function like this:
 
@@ -540,40 +558,44 @@ struct SL_Variable then_end_expression(struct SL_Code *code,
 Then we register the expression function like this:
 
 ```c
-sl_add_custom_expr(&sl_code, "then", then_end_expression);
+sl_add_custom_expr(&sl_code, "{", then_end_expression);
 
 ```
 
 ### What did we just do?
 
-We set up internal scopes for `then` and `end`. In base SL, scopes normally only exist inside functions. `if` and `while` actually use their own separate `then`-`end` parsers, they don't share the same internal structure. That's why we can register `then` and `end` as a custom standalone mechanism.
-
+We set up internal scopes for `{` and `}`. (Why we use `{` and `}` is to avoid conflicts with core language features like `then` and `end`. If you use `then` and `end`, you may encounter undefined behavior. While it normally works fine in simple code, you cannot support it inside functions because functions search specifically for `end`. Since the main `end` search routine won't account for your custom `then` or any other keywords, it will mistake your block's closing `end` for the function's own `end`. It is recommended to leverage SL's hackability using custom syntax rather than overriding existing language keywords.)
 If you run the code below and it behaves consistently without throwing errors, you're on the right track:
 
 ```lua
 use("io", "types")
 
-io.print(
-then
-    return 10
-end
+io.print("$first_number + 10 + $second_number = ",
+{
+    var out = types.str_to_int(io.input("Enter first number: "))
+    return $out
+}
 +
 10
 +
-then
-    return 10
-end
-+
-then
-    return 10 + 10
-end
-)
-
+{
+    var out = types.str_to_int(io.input("Enter second number: "))
+    return $out
+},
+"\n")
 # result is: 50
 
 ```
 
 *(Note: I wrote this with newlines just for readability. Formatting it all on a single line won't break anything.)*
+
+NOTE: Basic `SL` does not support curly braces; therefore, you must define a C macro yourself as shown below and register it with your code variable.
+```c
+#define SPECIAL_TOKENS "()+-/*%^&|=<>,{}"
+
+// MAIN
+sl_code.special_tokens = SPECIAL_TOKENS;
+```
 
 ---
 
