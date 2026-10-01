@@ -589,7 +589,7 @@ io.print("$first_number + 10 + $second_number = ",
 
 *(Note: I wrote this with newlines just for readability. Formatting it all on a single line won't break anything.)*
 
-NOTE: Basic `SL` does not support curly braces; therefore, you must define a C macro yourself as shown below and register it with your code variable.
+NOTE: Base `SL` does not support curly braces, therefore, you must define a C macro yourself as shown below and register it with your code variable.
 ```c
 #define SPECIAL_TOKENS "()+-/*%^&|=<>,{}"
 
